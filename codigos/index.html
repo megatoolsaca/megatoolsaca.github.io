@@ -323,11 +323,14 @@ async function downloadChannelPDF(button){
  function finish(){ctx.fillStyle='#536579';ctx.font='22px Arial';ctx.fillText('Parrilla de Acapulco · Sujeta a cambios · Consulta informativa',60,1690);ctx.textAlign='right';ctx.fillText(String(pages.length+1),1180,1690);ctx.textAlign='left';pages.push(canvas.toDataURL('image/jpeg',0.94));}
  for(const [title,base] of [['Conecta',true],['Básico Plus',false]]){
  newPage(title);
- for(const [group,rows] of channelCatalog){const filtered=rows.filter(c=>!base||c[2]);if(!filtered.length)continue;
- for(let offset=0;offset<filtered.length;offset+=5){
- if(y+130>1640){finish();newPage(title+' · continuación');}
- if(offset===0||y===300){ctx.fillStyle='#0754a6';ctx.font='bold 25px Arial';ctx.fillText(group,60,y+26);y+=38;}
- filtered.slice(offset,offset+5).forEach((c,i)=>{const x=60+i*225;ctx.strokeStyle='#dce6f1';ctx.lineWidth=1.5;ctx.strokeRect(x,y,216,106);const index=channelLogoNumbers.indexOf(c[0]);if(index>=0){const sw=sheet.width/10,sh=sheet.height/13;ctx.drawImage(sheet,index%10*sw,Math.floor(index/10)*sh,sw,sh,x+48,y+5,120,60);}ctx.fillStyle='#12345b';ctx.textAlign='center';ctx.font='18px Arial';ctx.fillText(c[1],x+108,y+82,204);ctx.font='bold 19px Arial';ctx.fillText(String(c[0]),x+108,y+101);ctx.textAlign='left';});y+=112;
+ ctx.fillStyle='#536579';ctx.font='25px Arial';ctx.fillText(base?'Canales incluidos en el paquete Conecta':'Incluye todos los canales de Conecta, más los siguientes:',60,310);y=338;
+ const groups=channelCatalog.map(([group,rows])=>[group,rows.filter(c=>Boolean(c[2])===base)]).filter(g=>g[1].length);
+ const cols=7, rowCount=groups.reduce((n,g)=>n+Math.ceil(g[1].length/cols),0);
+ const pitch=Math.min(125,Math.floor((1640-y-groups.length*30)/rowCount)), tileH=pitch-5, step=160;
+ for(const [group,filtered] of groups){
+ ctx.fillStyle='#0754a6';ctx.font='bold 23px Arial';ctx.fillText(group,60,y+22);y+=30;
+ for(let offset=0;offset<filtered.length;offset+=cols){
+ filtered.slice(offset,offset+cols).forEach((c,i)=>{const x=60+i*step;ctx.strokeStyle='#c5e1f5';ctx.lineWidth=1.5;ctx.strokeRect(x,y,step-6,tileH);const index=channelLogoNumbers.indexOf(c[0]);if(index>=0){const sw=sheet.width/10,sh=sheet.height/13,lh=Math.min(58,tileH-36);ctx.drawImage(sheet,index%10*sw,Math.floor(index/10)*sh,sw,sh,x+(step-6-lh*2)/2,y+3,lh*2,lh);}ctx.fillStyle='#12345b';ctx.textAlign='center';ctx.font='16px Arial';ctx.fillText(c[1],x+(step-6)/2,y+tileH-21,step-12);ctx.font='bold 17px Arial';ctx.fillText(String(c[0]),x+(step-6)/2,y+tileH-4);ctx.textAlign='left';});y+=pitch;
  }
  }
  finish();
