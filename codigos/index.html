@@ -191,7 +191,7 @@ if(x.page==='fixed-detail'){
  else {const p=mobile[x.plan];lines.push('Con portabilidad: '+p.port+(x.plan==='Esencial'?' durante 12 meses; desde el mes 13: 6 GB':x.plan==='Conectado'?' durante 12 meses; desde el mes 13: 30 GB':'')+'.','Con número nuevo: '+p.fresh+'.','Redes sociales incluidas: '+p.social+'.');if(x.plan==='Ilimitado')lines.push('Sujeto a política de uso justo.')}
  lines.push('Llamadas y SMS ilimitados.','Anticipo: '+fmt(fam?50+x.lines*50:mobile[x.plan].a)+'.');
 }else if(x.page==='stream-detail'){
- lines.push('STREAMING+','Mensualidad: $299.','Incluye Netflix, HBO Max, Disney+ y Prime Video en sus versiones básicas.','Anticipo: $299.');
+ lines.push('STREAMING+','Mensualidad: $299.','','Incluye 4 plataformas:','','*Netflix | Con anuncios*','2 pantallas simultáneas, Full HD 1080p y descargas en 2 dispositivos.','','*HBO Max | Básico con anuncios*','2 pantallas simultáneas, Full HD 1080p y sin descargas.','','*Disney+ | Con anuncios*','2 pantallas simultáneas, Full HD y sin descargas.','','*Amazon Prime*','Películas y series en Prime Video, más los beneficios de Amazon Prime.','','Anticipo: $299.');
 }else if(x.page==='service-detail'){
  const svc=x.service,ad=x.tier==='Con anuncios',hbo=svc==='HBO Max',std=x.tier==='Estandar',promo=hbo&&!std&&x.customer==='Actual';
  const amount=svc==='Amazon Prime'?90:svc==='WiFi Ultra'||svc==='Xview'?50:svc==='FOX+'?199:svc==='Netflix'?(ad?100:std?250:339):svc==='Disney+'?(ad?80:std?259:339):std?120:promo?80:149;
@@ -214,6 +214,7 @@ if(x.page==='fixed-detail'){
 const decorated=lines.map((line,i)=>{
  if(!line)return '';
  if(i===0)return '✨ *'+line+'*';
+ if(x.page==='stream-detail'){if(line==='Incluye 4 plataformas:')return '🎁 *'+line+'*';if(line.startsWith('*'))return '🎬 '+line;if(!/^(Mensualidad:|Anticipo:)/.test(line))return line;}
  if(/^Internet de/.test(line))return '🌐 '+line;
  if(/^Telefonía fija/.test(line))return '☎️ '+line;
  if(/^Xview\+/.test(line))return '📺 '+line;
