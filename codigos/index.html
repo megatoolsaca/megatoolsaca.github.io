@@ -321,16 +321,16 @@ async function downloadChannelPDF(button){
 
  const pages=[];let canvas,ctx;
  const xview=await load(logos.xview);
- const cols=6, step=188, tileW=180, pitch=95, tileH=89, top=325;
+ const cols=6, step=188, tileW=180, pitch=89, tileH=83, top=390;
  function drawFit(im,x,y,w,h){const scale=Math.min(w/im.width,h/im.height);ctx.drawImage(im,x+(w-im.width*scale)/2,y+(h-im.height*scale)/2,im.width*scale,im.height*scale);}
  for(const [title,base] of [['CONECTA',true],['BÁSICO PLUS',false]]){
  canvas=document.createElement('canvas');canvas.width=1240;canvas.height=1754;ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,1240,1754);
  drawFit(brand,60,35,245,75);drawFit(xview,980,35,200,75);
- ctx.fillStyle='#0065a8';ctx.fillRect(60,125,1120,5);ctx.font='bold 43px Arial';ctx.fillText('Guía de canales',60,180);ctx.font='23px Arial';ctx.fillText('Acapulco, Guerrero',60,211);
- ctx.fillStyle=base?'#0065a8':'#003c78';ctx.fillRect(60,228,1120,62);ctx.fillStyle='#fff';ctx.font='bold 43px Arial';ctx.fillText(title,80,274);
- ctx.fillStyle='#12345b';ctx.font='22px Arial';ctx.fillText(base?'Programación incluida en el paquete Conecta.':'Incluye la programación completa del paquete Conecta y los siguientes canales adicionales.',60,315,1120);
+ ctx.fillStyle='#0065a8';ctx.fillRect(60,125,1120,5);ctx.font='bold 43px Arial';ctx.fillText('Guía de canales',60,185);ctx.font='23px Arial';ctx.fillText('Acapulco, Guerrero',60,222);
+ ctx.fillStyle=base?'#0065a8':'#003c78';ctx.fillRect(60,246,1120,65);ctx.fillStyle='#fff';ctx.font='bold 43px Arial';ctx.fillText(title,80,293);
+ ctx.fillStyle='#12345b';ctx.font='22px Arial';ctx.fillText(base?'Programación incluida en el paquete Conecta.':'Incluye la programación completa del paquete Conecta y los siguientes canales adicionales.',60,350,1120);
  const rows=channelCatalog.flatMap(g=>g[1]).filter(c=>Boolean(c[2])===base);
- rows.forEach((c,i)=>{const x=60+(i%cols)*step,y=top+Math.floor(i/cols)*pitch;ctx.strokeStyle='#c5e1f5';ctx.lineWidth=1.5;ctx.strokeRect(x,y,tileW,tileH);const index=channelLogoNumbers.indexOf(c[0]);if(index>=0){const sw=sheet.width/10,sh=sheet.height/13;ctx.drawImage(sheet,index%10*sw,Math.floor(index/10)*sh,sw,sh,x+40,y+3,100,50);}ctx.fillStyle='#12345b';ctx.textAlign='center';ctx.font='16px Arial';ctx.fillText(c[1],x+tileW/2,y+67,tileW-8);ctx.font='bold 18px Arial';ctx.fillText(String(c[0]),x+tileW/2,y+84);ctx.textAlign='left';});
+ rows.forEach((c,i)=>{const x=60+(i%cols)*step,y=top+Math.floor(i/cols)*pitch;ctx.strokeStyle='#c5e1f5';ctx.lineWidth=1.5;ctx.strokeRect(x,y,tileW,tileH);const index=channelLogoNumbers.indexOf(c[0]);if(index>=0){const sw=sheet.width/10,sh=sheet.height/13;ctx.drawImage(sheet,index%10*sw,Math.floor(index/10)*sh,sw,sh,x+44,y+3,92,46);}ctx.fillStyle='#12345b';ctx.textAlign='center';ctx.font='16px Arial';ctx.fillText(c[1],x+tileW/2,y+61,tileW-8);ctx.font='bold 18px Arial';ctx.fillText(String(c[0]),x+tileW/2,y+78);ctx.textAlign='left';});
  ctx.fillStyle='#536579';ctx.font='20px Arial';ctx.fillText('Parrilla informativa de Acapulco · Sujeta a cambios',60,1715);ctx.textAlign='right';ctx.fillText(String(pages.length+1),1180,1715);ctx.textAlign='left';pages.push(canvas.toDataURL('image/jpeg',0.96));
  }
  const enc=new TextEncoder(),parts=[],offsets=[0];let size=0;
