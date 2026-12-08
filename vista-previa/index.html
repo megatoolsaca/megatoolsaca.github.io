@@ -283,7 +283,7 @@ $('content').innerHTML=body;
 render();
 
 function simularImei(i){const cases=[['success','Equipo compatible','Ejemplo simulado: compatible con voz y datos.'],['error','Equipo no compatible','Ejemplo simulado: el equipo no cumple los requisitos de la red.'],['warning','Compatibilidad no determinada','Ejemplo simulado: no hay información suficiente para determinar la compatibilidad.']];const d=cases[i];mostrarImei(document.getElementById('imei-demo-result'),{icon:d[0],title:d[1],html:d[2]});}
-function mostrarImei(out,d){const plain=v=>new DOMParser().parseFromString(String(v??'').replace(/<br\\s*\\/?\\s*>/gi,'\n'),'text/html').body.textContent.trim().replace(/\n\s*\n+/g,'\n');out.replaceChildren();const title=document.createElement('strong');title.textContent=plain(d.title);title.style.color=d.icon==='success'?'#16803c':d.icon==='error'?'#b42318':'#946200';out.append(title,document.createTextNode(plain(d.html)));}
+function mostrarImei(out,d){const plain=v=>new DOMParser().parseFromString(String(v??'').replace(/<br\s*\/?\s*>/gi,'\n'),'text/html').body.textContent.trim().replace(/\n\s*\n+/g,'\n');out.replaceChildren();const title=document.createElement('strong');title.textContent=plain(d.title);title.style.color=d.icon==='success'?'#16803c':d.icon==='error'?'#b42318':'#946200';out.append(title,document.createTextNode(plain(d.html)));}
 async function consultarImei(event){
  event.preventDefault();
  const form=event.currentTarget, input=form.querySelector('#test-imei'), out=document.getElementById('imei-result'), btn=form.querySelector('button');
