@@ -226,7 +226,9 @@ const decorated=lines.map((line,i)=>{
  if(/^Telefonía fija/.test(line))return '☎️ '+line;
  if(/^Xview\+/.test(line))return '📺 '+line;
  if(/^(Amazon Prime|Netflix con anuncios|HBO Max|Disney\+)/.test(line))return '🎬 '+line;
- if(/^(Mega Navegación|Mega Control|Cloud para negocios)/.test(line))return '✅ '+line;
+ if(/^Mega Navegación Segura/.test(line))return '🛡️ '+line;
+ if(/^Mega Control Parental/.test(line))return '👨‍👩‍👧‍👦 '+line;
+ if(/^Cloud para negocios/.test(line))return '✅ '+line;
  if(/^(Mensualidad:|Meses 1 al 6:)/.test(line))return '💰 '+line;
  if(/^(Desde el mes|Desde el mes 7:|Desde el mes 13:)/.test(line))return '📅 '+line;
  if(/^Anticipo:/.test(line))return '💳 '+line;
